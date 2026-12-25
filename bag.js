@@ -1,8 +1,8 @@
-const CONVETENCE_FEES = 99;
+const CONVENIENCE_FEES = 99;
 let bagItemObjects;
-onLoad();
+initializeBagPage();
 
-function onLoad(){
+function initializeBagPage(){
     loadBagItemsObject();
     displayBagItems();
     displayBagSummary();
@@ -10,6 +10,10 @@ function onLoad(){
 
 function displayBagSummary(){
   let bagSummaryElement = document.querySelector('.bag-summary');
+  if (bagItemObjects.length === 0) {
+    bagSummaryElement.innerHTML = '<p class="empty-bag-message">Your bag is empty.</p>';
+    return;
+  }
   let totalItem = bagItemObjects.length;
   let totalMRP =0;
   let totalDiscount = 0;
@@ -18,7 +22,7 @@ function displayBagSummary(){
   totalDiscount += bagItem.original_price - bagItem.current_price;
  });
 
- let finalPayment = totalMRP - totalDiscount + CONVETENCE_FEES;
+ let finalPayment = totalMRP - totalDiscount + CONVENIENCE_FEES;
 
   bagSummaryElement.innerHTML = `
     <div class="bag-details-container">
@@ -33,7 +37,7 @@ function displayBagSummary(){
             </div>
             <div class="price-item">
               <span class="price-item-tag">Convenience Fee</span>
-              <span class="price-item-value">₹99</span>
+              <span class="price-item-value">₹${CONVENIENCE_FEES}</span>
             </div>
             <hr>
             <div class="price-footer">
@@ -49,15 +53,7 @@ function displayBagSummary(){
 }
  
 function loadBagItemsObject(){
-    console.log(bagItems);
-    bagItemObjects = bagItems.map(itemId => {
-        for(let i = 0; i < items.length; i++ ){
-            if (itemId == items[i].id){
-                return items[i];
-            }
-        }
-    })
-    console.log(bagItemObjects);
+    bagItemObjects = bagItems.map(itemId => items.find(item => item.id === String(itemId))).filter(Boolean);
 }
 
 function displayBagItems(){
@@ -71,7 +67,10 @@ function displayBagItems(){
 }
 
 function removeFromBag(itemId){
-  bagItems = bagItems.filter(bagItemId => bagItemId != itemId);
+  const itemIndex = bagItems.findIndex(bagItemId => bagItemId === String(itemId));
+  if (itemIndex !== -1) {
+    bagItems.splice(itemIndex, 1);
+  }
   localStorage.setItem('bagItems', JSON.stringify(bagItems));
   loadBagItemsObject();
   displayBagIcon();
@@ -82,14 +81,14 @@ function removeFromBag(itemId){
 function generateItemHTML(item){
     return ` <div class="bag-item-container">
             <div class="item-left-part">
-              <img class="bag-item-img" src="../${item.image}">
+              <img class="bag-item-img" src="${item.image}" alt="${item.item_name}">
             </div>
             <div class="item-right-part">
               <div class="company">${item.company}</div>
               <div class="item-name">${item.item_name}</div>
               <div class="price-container">
-                <span class="current-price">${item.current_price}</span>
-                <span class="original-price">${item.original_price}</span>
+                <span class="current-price">₹${item.current_price}</span>
+                <span class="original-price">₹${item.original_price}</span>
                 <span class="discount-percentage">(${item.discount_percentage}% OFF)</span>
               </div>
               <div class="return-period">
@@ -101,6 +100,6 @@ function generateItemHTML(item){
               </div>
             </div>
 
-            <div class="remove-from-cart" onclick="removeFromBag(${item.id})">X</div>
+            <div class="remove-from-cart" role="button" tabindex="0" aria-label="Remove ${item.item_name} from bag" onclick="removeFromBag('${item.id}')">X</div>
           </div>`;
 }

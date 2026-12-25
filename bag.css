@@ -134,3 +134,9 @@
   height: 14px;
   cursor: pointer;
 }
+
+.empty-bag-message {
+  color: #535766;
+  font-size: 16px;
+  padding: 24px 0;
+}

@@ -344,5 +344,9 @@ a.action_container:link {
     color:black;
 }
 
+.bag-item-count {
+    visibility: hidden;
+}
+
 
 
