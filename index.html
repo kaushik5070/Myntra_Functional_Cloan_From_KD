@@ -3,7 +3,6 @@
 <head>
     <title>Myntra Functional Clone</title>
     <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
 <body>
     <header>
@@ -19,22 +18,33 @@
             <a href="#">Studio <sup>New</sup></a>
         </nav>
         <div class="search_bar">
-            <span class="material-symbols-outlined search_icon">search</span>
+            <svg class="search_icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
             <input class="search_input" placeholder="Search for products, brands and more">
         </div>
         <div class="action_bar">
             <div class="action_container">
-                <span class="material-symbols-outlined action_icon">person</span>
+                <svg class="action_icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"></path>
+                </svg>
                 <span class="action_name">Profile</span>
             </div>
 
             <div class="action_container">
-                <span class="material-symbols-outlined action_icon">favorite</span>
+                <svg class="action_icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"></path>
+                </svg>
                 <span class="action_name">Wishlist</span>
             </div>
 
             <a class="action_container" href="bag.html">
-                <span class="material-symbols-outlined action_icon">shopping_bag</span>
+                <svg class="action_icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 8h14l1 13H4L5 8Z"></path>
+                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                </svg>
                 <span class="action_name">Bag</span>
                 <span class="bag-item-count">0</span>
             </a>
